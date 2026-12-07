@@ -1,10 +1,12 @@
-SpongeBob SquarePants: Battle for Bikini Bottom (GameCube)  
-[![Build Status]][actions] [![GQPE78 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
-=============
+# SpongeBob SquarePants: Battle for Bikini Bottom
+
+[![Build Status]][actions] [![GQPE78 Progress]][treemap] [![GQPP78 Progress]][treemap] [![GQPE78_20031001 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/seilc/bfbb/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/bfbb/actions/workflows/build.yml
 [GQPE78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fbfbb%2FGQPE78.json
+[GQPP78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fbfbb%2FGQPP78.json
+[GQPE78_20031001 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fbfbb%2FGQPE78_20031001.json
 [treemap]: https://seilc.github.io/bfbb/treemap.png
 <!--
 decomp.dev progress badges (hidden until the project is registered on decomp.dev)
@@ -16,45 +18,42 @@ See https://decomp.dev/api for an API overview.
 [Discord Badge]: https://img.shields.io/discord/829152115322257436?color=%237289DA&logo=discord&logoColor=%23FFFFFF
 [discord]: https://discord.gg/dVbGFdYU6A
 
-A work-in-progress matching decompilation of *SpongeBob SquarePants: Battle for Bikini Bottom* for the GameCube (USA,
-`GQPE78`), built on Heavy Iron's EvilEngine. Much of the engine is shared with the
-[Ratatouille prototype decomp](https://github.com/seilc/rat), [Rise of the Underminer](https://github.com/seilc/rotu),
-[The Incredibles](https://github.com/seilc/incredibles) and
-[The SpongeBob SquarePants Movie](https://github.com/seilc/tssm), which this project ports matched code from.
+A work-in-progress decompilation of *SpongeBob SquarePants: Battle for Bikini Bottom* for the GameCube. The game runs on
+[EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named) game engine for the
+PlayStation 2, GameCube, and Xbox. It shares the engine with these games, and some of its code comes from their
+decompilations:
 
-Based on the community decompilation [bfbbdecomp/bfbb](https://github.com/bfbbdecomp/bfbb) at
-[`d8e8eac3`](https://github.com/bfbbdecomp/bfbb/commit/d8e8eac3), whose history this repository keeps. Upstream
-changes after that commit are not merged.
+- [Ratatouille prototype](https://github.com/seilc/rat)
+- [Rise of the Underminer](https://github.com/seilc/rotu)
+- [The Incredibles](https://github.com/seilc/incredibles)
+- [The SpongeBob SquarePants Movie](https://github.com/seilc/tssm)
+
+EvilEngine itself is also being decompiled, in [evilengine](https://github.com/seilc/evilengine).
+
+This repository started from the community decompilation [bfbbdecomp/bfbb](https://github.com/bfbbdecomp/bfbb) at
+commit [`d8e8eac3`](https://github.com/bfbbdecomp/bfbb/commit/d8e8eac3), and it keeps that history. Changes made there
+after that commit aren't merged here.
 
 ![Progress treemap][treemap]
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
-Full disclosure: work in this repository after `d8e8eac3` is AI-assisted. New code is decompiled with the help of an
-LLM, then reviewed and checked against the original binary. Matching code is byte-identical to the original, but
-names, types and source structure beyond what the binary and the PS2 build's debug info prove may be guesses. The code
-inherited from bfbbdecomp/bfbb was written by its contributors.
+The code from bfbbdecomp/bfbb was written by its contributors. Work here after `d8e8eac3` is done with the help of an
+LLM, then reviewed and checked against the original binaries. Matching code is byte-for-byte identical to the
+original. Names, types, and the layout of the source may still be guesses where the binaries and the PS2 version's
+debug info don't show them.
 
-It builds the following DOLs:
+## Versions
 
-- `GQPE78` main.dol: `sha1: 306526d90b48e99894c3138f5fc8f2716d9fecf6`
-- `GQPP78` main.dol: `sha1: 6da9022f06bfb62a203017ec38046ba2566dc0cf`
-- `GQPE78_20031001` main.dol: `sha1: 459e2ee9a426a54e71986a27cf141c4ac4a3841a`
+| Version | What it is |
+| --- | --- |
+| `GQPE78` | Retail, USA |
+| `GQPP78` | Retail, Europe |
+| `GQPE78_20031001` | Prototype, USA (Oct 1, 2003) |
 
-Supported versions:
+## Dependencies
 
-- `GQPE78` - Battle for Bikini Bottom (USA), retail `main.dol`
-- `GQPP78` - Battle for Bikini Bottom (Europe), retail `main.dol`
-- `GQPE78_20031001` - Battle for Bikini Bottom (USA), Oct 1 2003 prototype `main.dol`
-
-The game code builds with `GC/2.0p3`, our model of the CodeWarrior version it needs (not in decomp.dev's compiler
-set), built from [our fork](https://github.com/seilc/mweppc) of the [doldecomp/mweppc](https://github.com/doldecomp/mweppc)
-decompilation of the compiler. The build downloads it with the other tools (`configure.py --compilers DIR` skips the
-download, so DIR must then hold `GC/2.0p3`). decomp.me has no 2.0p3, so a scratch there may not match the build.
-
-# Dependencies
-
-## Windows
+### Windows
 
 On Windows, it's **highly recommended** to use native tooling. WSL or msys2 are **not** required.  
 When running under WSL, [objdiff](#diffing) is unable to get filesystem notifications for automatic rebuilds.
@@ -64,7 +63,7 @@ When running under WSL, [objdiff](#diffing) is unable to get filesystem notifica
 - Download [ninja](https://github.com/ninja-build/ninja/releases) and add it to `%PATH%`.
   - Quick install via pip: `pip install ninja`
 
-## macOS
+### macOS
 
 - Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages):
 
@@ -84,13 +83,13 @@ After OS upgrades, if macOS complains about `Wine Crossover.app` being unverifie
 sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
 ```
 
-## Linux
+### Linux
 
 - Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages).
-- For non-x86(\_64) platforms: Install wine from your package manager.
-  - For x86(\_64), [wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
+- For non-x86(_64) platforms: Install wine from your package manager.
+  - For x86(_64), [wibo](https://github.com/decompals/wibo), a minimal 32-bit Windows binary wrapper, will be automatically downloaded and used.
 
-# Building
+## Building
 
 - Clone the repository:
 
@@ -98,18 +97,16 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
   git clone https://github.com/seilc/bfbb.git
   ```
 
-- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/GQPE78` (`orig/GQPP78` for Europe,
-  `orig/GQPE78_20031001` for the Oct 1 2003 prototype).
-  ![](assets/dolphin-extract.png)
-  - To save space, the only necessary files are the following. Any others can be deleted.
-    - `sys/main.dol`
+- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/<VERSION>`, such as `orig/GQPE78`.
+![](assets/dolphin-extract.png)
+  - To save space, the only necessary file is `sys/main.dol`. Any others can be deleted.
 - Configure:
 
   ```sh
-  python configure.py
+  python configure.py                       # USA
+  python configure.py -v GQPP78             # Europe
+  python configure.py -v GQPE78_20031001    # Oct 1, 2003 prototype
   ```
-
-  To use a version other than `GQPE78` (NTSC-U), specify it with `--version`.
 
 - Build:
 
@@ -117,7 +114,29 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
   ninja
   ```
 
-# Diffing
+  The game's executable is written to `build/<VERSION>/main.dol`.
+
+### Compiler
+
+The game code builds with `GC/2.0p3`, our model of the CodeWarrior version the game needs. It's built from
+[our fork](https://github.com/seilc/mweppc) of [doldecomp/mweppc](https://github.com/doldecomp/mweppc), a
+decompilation of the compiler. The build downloads it with the other tools.
+
+To use your own compilers folder, pass it to `configure.py`:
+
+```sh
+python configure.py --compilers DIR
+```
+
+The download is then skipped, so `DIR` must hold `GC/2.0p3`. decomp.me has no `GC/2.0p3`, so code tested there may
+not match the build.
+
+## Running
+
+To run a build, copy its executable over `sys/main.dol` in a full extracted copy of the disc, then open that file in
+Dolphin.
+
+## Diffing
 
 Once the initial build succeeds, an `objdiff.json` should exist in the project root.
 
@@ -127,20 +146,24 @@ Select an object from the left sidebar to begin diffing. Changes to the project 
 
 ![](assets/objdiff.png)
 
-# Credits
+## Credits
 
 **[bfbbdecomp/bfbb](https://github.com/bfbbdecomp/bfbb)** -
-The community decompilation this repository is forked from (at `d8e8eac3`), and
+The community decompilation this repository started from (at `d8e8eac3`), and
 [its contributors](https://github.com/bfbbdecomp/bfbb/graphs/contributors).
 
 **[doldecomp/mweppc](https://github.com/doldecomp/mweppc)** -
 The decompiled CodeWarrior compiler our `GC/2.0p3` is built from.
 
 **[zcanann/bfbb](https://github.com/zcanann/bfbb)** -
-A test set for modelling `GC/2.0p3`; none of its code is used here.
+A test set for our `GC/2.0p3`. None of its code is used here.
 
 **[joeyballentine/bfbb](https://github.com/joeyballentine/bfbb/tree/duplotron)** (duplotron) -
-Its notes on the compiler's register allocation and switch code; none of its code is used in our work.
+Its notes on the compiler's register allocation and switch code. None of its code is used here.
 
-Code ported from the Ratatouille, Rise of the Underminer, Incredibles and SpongeBob Movie decomps is credited in those
+**[@encounter](https://github.com/encounter)** -
+Creating [decomp-toolkit](https://github.com/encounter/decomp-toolkit),
+[dtk-template](https://github.com/encounter/dtk-template), and [objdiff](https://github.com/encounter/objdiff).
+
+Code from the Ratatouille, Rise of the Underminer, Incredibles, and SpongeBob Movie decompilations is credited in those
 repositories.
