@@ -590,7 +590,7 @@ def generate_build_ninja(
             },
         )
 
-    # GC/2.0p3 isn't in the compilers zip: it comes from a seilc/mweppc release
+    # GC/2.0p3 isn't in the compilers zip, so it comes from a seilc/mweppc release
     mweppc_implicit: Optional[Path] = None
     if config.compilers_path is None and config.mweppc_tag is not None:
         mweppc_implicit = compilers / "GC" / "2.0p3"
