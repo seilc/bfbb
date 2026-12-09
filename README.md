@@ -18,10 +18,11 @@ See https://decomp.dev/api for an API overview.
 [Discord Badge]: https://img.shields.io/discord/829152115322257436?color=%237289DA&logo=discord&logoColor=%23FFFFFF
 [discord]: https://discord.gg/dVbGFdYU6A
 
-A work-in-progress decompilation of *SpongeBob SquarePants: Battle for Bikini Bottom* for the GameCube. The game runs on
-[EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named) game engine for the
-PlayStation 2, GameCube, and Xbox. It shares the engine with these games, and some of its code comes from their
-decompilations:
+A work-in-progress decompilation of *SpongeBob SquarePants: Battle for Bikini Bottom* for the GameCube.
+
+The game runs on [EvilEngine](https://heavyironmodding.org/wiki/EvilEngine), Heavy Iron Studios' (unofficially named)
+game engine for the PlayStation 2, GameCube, and Xbox. It shares the engine with these games, and some of its code comes
+from their decompilations:
 
 - [Ratatouille prototype](https://github.com/seilc/rat)
 - [Rise of the Underminer](https://github.com/seilc/rotu)
