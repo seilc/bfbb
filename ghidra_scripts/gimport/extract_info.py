@@ -89,7 +89,7 @@ def create_array_type(die: DIEV1) -> GArrayType:
 
 def read_symbol_addresses() -> Dict[str, int]:
     symbols = {}
-    with open(REPO_ROOT / "config/GQPE78/symbols.txt") as f:
+    with open(REPO_ROOT / "config/US/symbols.txt") as f:
         lines = f.readlines()
         had_multiple = set()
         for line in lines:
@@ -422,7 +422,7 @@ def do_debug_build():
 
 
 def extract_info() -> ExtractedInfo:
-    executable_path = REPO_ROOT / "build/GQPE78/main.elf"
+    executable_path = REPO_ROOT / "build/US/main.elf"
     if not executable_path.exists():
         print("No executable")
         do_debug_build()

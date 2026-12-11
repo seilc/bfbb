@@ -38,7 +38,7 @@ import sys
 from pathlib import Path
 
 GAME = "BFBB"
-VERSIONS = ["GQPE78", "GQPP78", "GQPE78_20031001"]
+VERSIONS = ["US", "EU", "OCT01"]
 MAIN_VERSIONS = VERSIONS[:1]  # a line each, the other versions share one
 USERNAME = "Robo-Squidward"
 CATEGORY = "game"

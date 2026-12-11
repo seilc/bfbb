@@ -29,9 +29,9 @@ from tools.project import (
 # Game versions
 DEFAULT_VERSION = 0
 VERSIONS = [
-    "GQPE78",  # 0
-    "GQPP78",  # 1
-    "GQPE78_20031001",  # 2
+    "US",  # 0: GQPE78, US retail
+    "EU",  # 1: GQPP78, European retail
+    "OCT01",  # 2: GQPE78, the Oct 1, 2003 prototype
 ]
 
 parser = argparse.ArgumentParser()
@@ -327,7 +327,7 @@ cflags_bfbb = [
     "-i src/SB/Core/x",
     "-i src/SB/Game",
     "-DGAMECUBE",
-    "-DPAL=1" if config.version == "GQPP78" else "-DPAL=0",
+    "-DPAL=1" if config.version == "EU" else "-DPAL=0",
     "-prefix prefix.mch",
 ]
 

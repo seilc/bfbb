@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [GQPE78, GQPP78, GQPE78_20031001]
+        version: [US, EU, OCT01]
 
     steps:
       - name: Checkout

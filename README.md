@@ -1,12 +1,12 @@
 # SpongeBob SquarePants: Battle for Bikini Bottom
 
-[![Build Status]][actions] [![GQPE78 Progress]][treemap] [![GQPP78 Progress]][treemap] [![GQPE78_20031001 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
+[![Build Status]][actions] [![US Progress]][treemap] [![EU Progress]][treemap] [![OCT01 Progress]][treemap] <!--[![Code Progress]][progress] [![Data Progress]][progress]--> [![Discord Badge]][discord]
 
 [Build Status]: https://github.com/seilc/bfbb/actions/workflows/build.yml/badge.svg
 [actions]: https://github.com/seilc/bfbb/actions/workflows/build.yml
-[GQPE78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fbfbb%2FGQPE78.json
-[GQPP78 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fbfbb%2FGQPP78.json
-[GQPE78_20031001 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fbfbb%2FGQPE78_20031001.json
+[US Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fbfbb%2FUS.json
+[EU Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fbfbb%2FEU.json
+[OCT01 Progress]: https://img.shields.io/endpoint?url=https%3A%2F%2Fseilc.github.io%2Fbfbb%2FOCT01.json
 [treemap]: https://seilc.github.io/bfbb/treemap.png
 <!--
 decomp.dev progress badges (hidden until the project is registered on decomp.dev)
@@ -46,11 +46,11 @@ debug info don't show them.
 
 ## Versions
 
-| Version | What it is |
-| --- | --- |
-| `GQPE78` | Retail, USA |
-| `GQPP78` | Retail, Europe |
-| `GQPE78_20031001` | Prototype, USA (Oct 1, 2003) |
+| Version | Disc ID | What it is |
+| --- | --- | --- |
+| `US` | `GQPE78` | Retail, USA |
+| `EU` | `GQPP78` | Retail, Europe |
+| `OCT01` | `GQPE78` | Prototype, USA (Oct 1, 2003) |
 
 ## Dependencies
 
@@ -98,15 +98,15 @@ sudo xattr -rd com.apple.quarantine '/Applications/Wine Crossover.app'
   git clone https://github.com/seilc/bfbb.git
   ```
 
-- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/<VERSION>`, such as `orig/GQPE78`.
+- Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/<VERSION>`, such as `orig/US`.
 ![](assets/dolphin-extract.png)
   - To save space, the only necessary file is `sys/main.dol`. Any others can be deleted.
 - Configure:
 
   ```sh
-  python configure.py                       # USA
-  python configure.py -v GQPP78             # Europe
-  python configure.py -v GQPE78_20031001    # Oct 1, 2003 prototype
+  python configure.py             # USA
+  python configure.py -v EU       # Europe
+  python configure.py -v OCT01    # Oct 1, 2003 prototype
   ```
 
 - Build:

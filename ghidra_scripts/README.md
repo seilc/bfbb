@@ -34,7 +34,7 @@ Ghidra can't understand Gamecube DOL files out of the box. Install the Ghidra Ga
 
 ### Step 3: Import the DOL
 
-Open Ghidra and `File > Import File...`, selecting the DOL file you put in `bfbb/orig/GQPE78/sys/main.dol` when setting up the repo.
+Open Ghidra and `File > Import File...`, selecting the DOL file you put in `bfbb/orig/US/sys/main.dol` when setting up the repo.
 
 Open up the imported file and ***allow analysis to run when prompted***. This importer script expects the functions to already be created by analysis.
 
